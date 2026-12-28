@@ -3,135 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f7fb">
-<meta name="description" content="A simple personal finance tracker.">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon-192.png">
+<meta name="theme-color" content="#f7f7fb">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Pocket Ledger</title>
 <style>
-:root{--bg:#f5f7fb;--surface:#fff;--ink:#172033;--muted:#7b8496;--line:#e8ecf2;--green:#167a58;--green-bg:#e8f6ef;--red:#c64c5b;--red-bg:#fff0f1;--blue:#4263a5;--shadow:0 8px 28px rgba(27,43,70,.06)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}main{max-width:720px;margin:auto;padding:18px 16px calc(38px + env(safe-area-inset-bottom))}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 22px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:13px;background:#172c3a;color:#6de0b1;display:grid;place-items:center;font-size:20px}.sub{font-size:12px;color:var(--muted);font-weight:500}.account{display:flex;align-items:center;gap:8px}.status{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}.dot{width:7px;height:7px;border-radius:50%;background:#d59b36}.dot.ok{background:#1a9a6c}.avatar{width:34px;height:34px;border-radius:50%;background:#e9edf5;object-fit:cover}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}.hero{background:#172c3a;color:white;border:0;padding:21px}.hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.eyebrow{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);font-weight:700}.hero .eyebrow{color:#b8c9cb}.balance{font-size:clamp(32px,8vw,43px);font-weight:800;letter-spacing:-1.7px;margin:9px 0 4px}.hero-note{font-size:12px;color:#b8c9cb}.currency{width:auto;max-width:110px;background:#284452;border:1px solid #48616b;color:#fff;padding:8px 10px;border-radius:10px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.stat{background:#233d49;border-radius:13px;padding:11px}.stat span{font-size:11px;color:#b8c9cb}.stat strong{display:block;font-size:17px;margin-top:4px}.positive{color:#75e0b5!important}.negative{color:#ff9ca4!important}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:3px 0 13px}.section-head h2{font-size:17px;margin:0;letter-spacing:-.3px}.muted{color:var(--muted)}.small{font-size:12px}
-.primary{background:#176e52;color:white;padding:12px 16px;border-radius:12px;font-weight:700}.primary:disabled{opacity:.5}.soft{background:#edf3f1;color:#176e52;padding:9px 12px;border-radius:11px;font-weight:650}.ghost{background:transparent;color:var(--muted);padding:8px;border-radius:9px}.danger{background:var(--red-bg);color:var(--red);padding:7px 10px;border-radius:9px;font-size:12px;font-weight:650}
-.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;color:var(--muted);font-weight:650}.field input,.field select,.search{width:100%;background:#f8f9fc;border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--ink);outline:none}.field input:focus,.field select:focus,.search:focus{border-color:#74b99d}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.wide{grid-column:1/-1}.form-actions{display:flex;gap:8px;margin-top:14px}.form-actions button{flex:1}
-.list-tools{display:flex;gap:8px;margin-bottom:6px}.search{flex:1;min-width:0}.filter{background:#f8f9fc;border:1px solid var(--line);border-radius:11px;padding:0 9px;color:var(--ink);max-width:120px}
-.tx{display:flex;align-items:center;gap:11px;padding:13px 0;border-top:1px solid var(--line)}.tx:first-child{border-top:0}.tx-icon{width:40px;height:40px;border-radius:13px;background:#f0f3f8;display:grid;place-items:center;font-size:17px;flex:none}.tx-main{min-width:0;flex:1}.tx-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tx-meta{font-size:11px;color:var(--muted);margin-top:2px}.tx-right{text-align:right}.tx-amount{font-weight:750;white-space:nowrap}.tx-amount.in{color:var(--green)}.tx-amount.out{color:var(--red)}.tx-actions{display:flex;justify-content:flex-end;gap:5px;margin-top:4px}.tx-actions button{font-size:11px;padding:3px 6px}.empty{text-align:center;padding:27px 8px;color:var(--muted);font-size:13px}
-.login{max-width:430px;margin:12vh auto 0;padding:22px}.login h1{font-size:26px;letter-spacing:-.8px;margin:10px 0 5px}.login p{color:var(--muted);font-size:14px}.google{width:100%;background:#fff;border:1px solid var(--line);color:#253044;padding:13px;border-radius:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px}.gmark{font-weight:900;font-size:18px;color:#4285f4}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:14px}.hidden{display:none!important}.modal-title{margin:0 0 14px;font-size:18px}.footer{text-align:center;color:var(--muted);font-size:11px;padding:12px 8px}.sync-banner{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}.sync-banner b{color:var(--green)}
-@media(max-width:420px){main{padding-left:12px;padding-right:12px}.card{padding:15px}.formgrid{gap:9px}.balance{font-size:34px}.top{margin-bottom:16px}}
+:root{--bg:#f7f7fb;--card:#fff;--ink:#20212a;--muted:#858796;--line:#eeeef3;--accent:#7167f8;--accent2:#eeeaff;--green:#159b72;--red:#e45b6b;--shadow:0 8px 28px #24243a0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;transition:.2s}
+body.dark{--bg:#171821;--card:#222431;--ink:#f4f4fa;--muted:#a2a4b4;--line:#343646;--accent:#a49bff;--accent2:#393452;--shadow:0 8px 28px #0003}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:760px;margin:auto;padding:22px 16px 48px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:13px;background:var(--accent2);display:grid;place-items:center;font-size:20px}
+.iconbtn{width:42px;height:42px;border-radius:14px;background:var(--card);color:var(--ink);box-shadow:var(--shadow);font-size:19px}
+.hello{font-size:14px;color:var(--muted);margin:0 0 5px}.heading{font-size:25px;letter-spacing:-.8px;margin:0 0 18px}
+.balance{background:linear-gradient(135deg,#7469f8,#9a83ff);color:white;border-radius:24px;padding:22px;box-shadow:0 12px 30px #7568f82b;margin-bottom:16px}
+.balance .small{font-size:13px;opacity:.85}.balance-num{font-size:clamp(30px,7vw,39px);font-weight:800;letter-spacing:-1.3px;margin:5px 0 16px;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:#ffffff20;border-radius:15px;padding:11px 13px}.stat span{display:block;font-size:12px;opacity:.82}.stat strong{display:block;font-size:16px;margin-top:3px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.action{border-radius:17px;padding:15px;background:var(--card);box-shadow:var(--shadow);color:var(--ink);text-align:left;display:flex;align-items:center;gap:11px;font-weight:700}.bubble{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:19px}.income .bubble{background:#e4f8f0;color:var(--green)}.expense .bubble{background:#fff0f1;color:var(--red)}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 12px}.sectionhead h2{font-size:17px;margin:0}.subtle{color:var(--muted);font-size:12px}
+.txlist{display:grid;gap:9px}.tx{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:13px;display:flex;align-items:center;gap:11px}.txico{width:39px;height:39px;border-radius:13px;background:var(--accent2);display:grid;place-items:center;font-size:18px;flex:none}.txmain{min-width:0;flex:1}.txname{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.txmeta{font-size:12px;color:var(--muted)}.txamount{font-weight:800;white-space:nowrap}.positive{color:var(--green)}.negative{color:var(--red)}.txmenu{background:transparent;color:var(--muted);font-size:20px;padding:5px}
+.empty{text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:17px;padding:26px 12px}.empty b{display:block;color:var(--ink);margin-bottom:4px}
+.sheet{position:fixed;inset:0;background:#17182180;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.sheet.show{display:flex}.panel{background:var(--card);color:var(--ink);width:min(100%,520px);max-height:92vh;overflow:auto;border-radius:24px;padding:20px;box-shadow:0 20px 60px #0003}.paneltop{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.panel h2{font-size:20px;margin:0}.close{background:var(--bg);color:var(--ink);border-radius:12px;width:35px;height:35px;font-size:18px}
+.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}.field input,.field select{width:100%;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--accent)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.primary{width:100%;padding:14px;border-radius:14px;background:var(--accent);color:white;font-weight:800;margin-top:8px}.secondary{padding:11px 13px;border-radius:12px;background:var(--accent2);color:var(--accent);font-weight:700}.setting{padding:14px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.setting:last-child{border:0}.setting b{display:block;font-size:14px}.setting small{color:var(--muted)}.setting select{max-width:145px;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:26px}
+@media(min-width:600px){.app{padding-top:30px}.sheet{align-items:center}.panel{border-radius:24px}}
 </style>
 </head>
 <body>
-<main id="appView">
- <header class="top">
-  <div class="brand"><div class="logo">↗</div><div>Pocket Ledger<div class="sub">Personal finance, simplified</div></div></div>
-  <div class="account"><span class="status"><span class="dot ok"></span><span>On this device</span></span></div>
- </header>
- <section class="card hero">
-  <div class="hero-top"><div class="eyebrow">Total balance</div><select class="currency" id="displayCurrency" aria-label="Display currency"></select></div>
-  <div class="balance" id="balance">—</div><div class="hero-note" id="rateNote">Currency rates loading…</div>
-  <div class="stats">
-   <div class="stat"><span>INCOME</span><strong class="positive" id="income">—</strong></div>
-   <div class="stat"><span>EXPENSES</span><strong class="negative" id="expenses">—</strong></div>
-  </div>
- </section>
- <section class="card">
-  <div class="section-head"><h2 id="formHeading">Add transaction</h2><span class="muted small" id="formMode">New entry</span></div>
-  <form id="txForm">
-   <div class="formgrid">
-    <div class="field"><label for="amount">Amount</label><input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required></div>
-    <div class="field"><label for="entryCurrency">Currency</label><select id="entryCurrency"></select></div>
-    <div class="field"><label for="type">Type</label><select id="type"><option value="expense">Expense</option><option value="income">Income</option></select></div>
-    <div class="field"><label for="category">Category</label><select id="category"><option>Food</option><option>Transport</option><option>Shopping</option><option>School</option><option>Entertainment</option><option>Gift</option><option>Salary</option><option>Other</option></select></div>
-    <div class="field wide"><label for="description">Description</label><input id="description" maxlength="90" placeholder="e.g. Lunch, birthday gift…"></div>
-    <div class="field wide"><label for="txDate">Date</label><input id="txDate" type="date" required></div>
-   </div>
-   <div class="form-actions"><button class="primary" id="saveBtn" type="submit">＋ Save transaction</button><button class="soft hidden" id="cancelBtn" type="button">Cancel</button></div>
-  </form>
- </section>
- <section class="card">
-  <div class="section-head"><h2>Recent transactions</h2><span class="muted small" id="countLabel">0 entries</span></div>
-  <div class="list-tools"><input class="search" id="search" placeholder="Search transactions"><select class="filter" id="filter"><option value="all">All</option><option value="income">Income</option><option value="expense">Expenses</option></select></div>
-  <div id="txList"><div class="empty">Your transactions will appear here.</div></div>
- </section>
- <section class="card">
-  <div class="section-head"><h2>Account & backup</h2></div>
-  <div class="sync-banner"><span class="dot ok"></span> Saved locally on this device.</div>
-  <div class="form-actions"><button class="soft" id="exportBtn" type="button">Export backup</button></div>
-  <div class="hint">Your transactions stay in this browser on this device. Export a backup regularly. Clearing browser data or changing browser/device can remove or hide your records.</div>
- </section>
- <div class="footer">Exchange rates are estimates and may be delayed. Pocket Ledger is a record-keeping tool, not a bank.</div>
-</main>
-<script>
-const $ = id => document.getElementById(id);
-const STORE = "pocket-ledger-v3-display-currency";
-const DATA_KEY = "pocket-ledger-local-transactions-v1";
-let transactions = [], editing = null;
-let rates={EUR:1,BAM:1.95583,USD:1.08,GBP:.84}, currencies=Object.keys(rates), rateLabel="Fallback rates";
-const today=()=>new Date().toISOString().slice(0,10);
-$("txDate").value=today();
+<div class="app">
+<header class="top"><div class="brand"><div class="logo">✦</div>Pocket Ledger</div><button class="iconbtn" id="settingsBtn" aria-label="Settings">⚙</button></header>
+<p class="hello" id="hello">A little overview of your money</p><h1 class="heading">Your wallet</h1>
+<section class="balance"><div class="small">TOTAL BALANCE</div><div class="balance-num" id="balance">€0.00</div><div class="stats"><div class="stat"><span>↗ Income</span><strong id="income">€0.00</strong></div><div class="stat"><span>↘ Expenses</span><strong id="expenses">€0.00</strong></div></div></section>
+<div class="actions"><button class="action income" id="addIncome"><span class="bubble">＋</span><span>Add income</span></button><button class="action expense" id="addExpense"><span class="bubble">−</span><span>Add expense</span></button></div>
+<div class="sectionhead"><h2>Recent activity</h2><span class="subtle" id="count">0 transactions</span></div>
+<div class="txlist" id="transactions"></div>
+<div class="footer">Your money, neatly in one place · Saved on this device</div>
+</div>
 
-function fillCurrency(el,value){
-  el.innerHTML="";
-  currencies.slice().sort().forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;el.append(o)});
-  el.value=currencies.includes(value)?value:"EUR";
-}
-function currentCurrency(){return $("displayCurrency").value||"EUR";}
-function convert(n,from,to){return rates[from]&&rates[to]?n/rates[from]*rates[to]:null;}
-function money(n,c){if(n===null||!Number.isFinite(n))return "—";try{return new Intl.NumberFormat(undefined,{style:"currency",currency:c,maximumFractionDigits:2}).format(n)}catch{return n.toFixed(2)+" "+c;}}
-function persist(){localStorage.setItem(DATA_KEY,JSON.stringify(transactions));}
-function render(){
- const c=currentCurrency();let income=0,expense=0;
- transactions.forEach(t=>{const n=convert(Number(t.amount),t.currency,c);if(n!==null){if(t.type==="income")income+=n;else expense+=n;}});
- $("balance").textContent=money(income-expense,c);$("income").textContent=money(income,c);$("expenses").textContent=money(expense,c);
- $("rateNote").textContent="Converted to "+c+" · "+rateLabel;
- const q=$("search").value.toLowerCase(),f=$("filter").value;
- const list=transactions.filter(t=>(f==="all"||t.type===f)&&[t.description,t.category,t.currency,t.date].join(" ").toLowerCase().includes(q)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
- $("countLabel").textContent=list.length+" "+(list.length===1?"entry":"entries");
- const root=$("txList");root.innerHTML="";
- if(!list.length){root.innerHTML='<div class="empty">No transactions found.</div>';return;}
- list.forEach(t=>{
-  const row=document.createElement("div");row.className="tx";
-  const ico=document.createElement("div");ico.className="tx-icon";ico.textContent=t.type==="income"?"↙":"↗";
-  const main=document.createElement("div");main.className="tx-main";
-  const title=document.createElement("div");title.className="tx-title";title.textContent=t.description||t.category;
-  const meta=document.createElement("div");meta.className="tx-meta";meta.textContent=t.category+" · "+t.date+" · "+money(Number(t.amount),t.currency);
-  main.append(title,meta);
-  const right=document.createElement("div");right.className="tx-right";
-  const amount=document.createElement("div");amount.className="tx-amount "+(t.type==="income"?"in":"out");const converted=convert(Number(t.amount),t.currency,c);amount.textContent=(t.type==="income"?"+":"−")+money(converted,c);
-  const actions=document.createElement("div");actions.className="tx-actions";
-  const edit=document.createElement("button");edit.className="ghost";edit.textContent="Edit";edit.onclick=()=>editTx(t.id);
-  const del=document.createElement("button");del.className="ghost";del.textContent="Delete";del.onclick=()=>deleteTx(t.id);
-  actions.append(edit,del);right.append(amount,actions);row.append(ico,main,right);root.append(row);
- });
-}
-function resetForm(){editing=null;$("txForm").reset();$("txDate").value=today();$("entryCurrency").value=currentCurrency();$("formHeading").textContent="Add transaction";$("formMode").textContent="New entry";$("saveBtn").textContent="＋ Save transaction";$("cancelBtn").classList.add("hidden");}
-function editTx(id){const t=transactions.find(x=>x.id===id);if(!t)return;editing=id;$("amount").value=t.amount;$("entryCurrency").value=t.currency;$("type").value=t.type;$("category").value=t.category;$("description").value=t.description||"";$("txDate").value=t.date;$("formHeading").textContent="Edit transaction";$("formMode").textContent="Editing";$("saveBtn").textContent="Save changes";$("cancelBtn").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
-function saveTx(e){
- e.preventDefault();const amount=Number($("amount").value);if(!(amount>0))return;
- const item={id:editing||("tx-"+Date.now()+"-"+Math.random().toString(36).slice(2,8)),amount,currency:$("entryCurrency").value,type:$("type").value,category:$("category").value,description:$("description").value.trim(),date:$("txDate").value};
- if(editing){const i=transactions.findIndex(t=>t.id===editing);if(i>=0)transactions[i]=item;}else transactions.push(item);
- persist();resetForm();render();
-}
-function deleteTx(id){if(!confirm("Delete this transaction?"))return;transactions=transactions.filter(t=>t.id!==id);persist();render();}
-async function loadRates(){
- try{const r=await fetch("https://open.er-api.com/v6/latest/EUR",{cache:"no-store"});if(!r.ok)throw Error();const d=await r.json();if(d.result!=="success")throw Error();rates=d.rates;rates.EUR=1;currencies=Object.keys(rates);rateLabel=d.time_last_update_utc?new Date(d.time_last_update_utc).toLocaleDateString():"Latest rates";}
- catch{rateLabel="Offline fallback rates";}
- const dc=localStorage.getItem(STORE)||"EUR";fillCurrency($("displayCurrency"),dc);fillCurrency($("entryCurrency"),dc);render();
-}
-$("txForm").addEventListener("submit",saveTx);
-$("cancelBtn").onclick=resetForm;
-$("displayCurrency").onchange=()=>{localStorage.setItem(STORE,currentCurrency());render();if(!editing)$("entryCurrency").value=currentCurrency()};
-$("search").oninput=render;$("filter").onchange=render;
-$("exportBtn").onclick=()=>{
- const blob=new Blob([JSON.stringify({app:"Pocket Ledger",version:4,exportedAt:new Date().toISOString(),transactions},null,2)],{type:"application/json"});
- const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="pocket-ledger-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-};
-try{const saved=JSON.parse(localStorage.getItem(DATA_KEY)||"[]");if(Array.isArray(saved))transactions=saved;}catch{transactions=[];}
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-loadRates();
+<div class="sheet" id="txSheet"><div class="panel"><div class="paneltop"><h2 id="txTitle">New transaction</h2><button class="close" data-close="txSheet">×</button></div>
+<form id="txForm"><input type="hidden" id="editId"><input type="hidden" id="txType">
+<div class="field"><label>WHAT WAS IT FOR?</label><input id="description" maxlength="60" placeholder="e.g. Lunch, allowance..." required></div>
+<div class="row2"><div class="field"><label>AMOUNT</label><input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required></div><div class="field"><label>CURRENCY</label><select id="currency"></select></div></div>
+<div class="row2"><div class="field"><label>CATEGORY</label><select id="category"></select></div><div class="field"><label>DATE</label><input id="date" type="date" required></div></div>
+<button class="primary" type="submit" id="saveTx">Save transaction</button></form></div></div>
+
+<div class="sheet" id="settingsSheet"><div class="panel"><div class="paneltop"><h2>⚙ Settings</h2><button class="close" data-close="settingsSheet">×</button></div>
+<div class="setting"><div><b>Display currency</b><small>Used for your totals</small></div><select id="displayCurrency"></select></div>
+<div class="setting"><div><b>Appearance</b><small>Choose your theme</small></div><select id="theme"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select></div>
+<div class="setting"><div><b>Greeting</b><small>Show the welcome line</small></div><select id="greeting"><option value="on">Show</option><option value="off">Hide</option></select></div>
+<div class="setting"><div><b>Backup</b><small>Save a copy of your transactions</small></div><button class="secondary" id="exportBtn">Export</button></div>
+<div class="setting"><div><b>Restore backup</b><small>Load a previous JSON backup</small></div><button class="secondary" id="importBtn">Import</button><input type="file" id="importFile" accept="application/json" hidden></div>
+<div class="setting"><div><b>Clear all data</b><small>Delete transactions on this device</small></div><button class="secondary" id="clearBtn" style="color:var(--red)">Clear</button></div>
+<p class="subtle">Exchange rates are fetched online when available. Your entries stay in this browser and are not uploaded to an account.</p>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const currencies=['EUR','BAM','USD','GBP','CHF','RSD','CAD','AUD'];
+const categories=['General','Food','Transport','Shopping','School','Entertainment','Gift','Work','Other'];
+let items=JSON.parse(localStorage.getItem('pl_items')||'[]');
+let prefs=JSON.parse(localStorage.getItem('pl_prefs')||'{"currency":"EUR","theme":"light","greeting":"on"}');
+let rates={EUR:1,BAM:1.95583,USD:1.08,GBP:.85,CHF:.96,RSD:117.2,CAD:1.48,AUD:1.65};
+function save(){localStorage.setItem('pl_items',JSON.stringify(items));localStorage.setItem('pl_prefs',JSON.stringify(prefs));}
+function fmt(n,c){return new Intl.NumberFormat(undefined,{style:'currency',currency:c,maximumFractionDigits:2}).format(n)}
+function convert(n,from,to){return n/rates[from]*rates[to]}
+function applyPrefs(){document.body.classList.toggle('dark',prefs.theme==='dark'||(prefs.theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches));$('displayCurrency').value=prefs.currency;$('theme').value=prefs.theme;$('greeting').value=prefs.greeting;$('hello').style.display=prefs.greeting==='off'?'none':''}
+function render(){let c=prefs.currency;let inc=items.filter(x=>x.type==='income').reduce((s,x)=>s+convert(x.amount,x.currency,c),0);let exp=items.filter(x=>x.type==='expense').reduce((s,x)=>s+convert(x.amount,x.currency,c),0);$('balance').textContent=fmt(inc-exp,c);$('income').textContent=fmt(inc,c);$('expenses').textContent=fmt(exp,c);$('count').textContent=items.length+' transaction'+(items.length===1?'':'s');
+$('transactions').innerHTML='';if(!items.length){$('transactions').innerHTML='<div class="empty"><b>Nothing here yet 🌱</b>Add your first income or expense to get started.</div>';return}
+[...items].sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created).slice(0,40).forEach(x=>{let el=document.createElement('div');el.className='tx';let sign=x.type==='income'?'+':'−';let amount=fmt(convert(x.amount,x.currency,c),c);el.innerHTML=`<div class="txico">${x.type==='income'?'↗':'↘'}</div><div class="txmain"><div class="txname"></div><div class="txmeta"></div></div><div class="txamount ${x.type==='income'?'positive':'negative'}">${sign}${amount}</div><button class="txmenu" aria-label="Transaction options">⋯</button>`;el.querySelector('.txname').textContent=x.description;el.querySelector('.txmeta').textContent=x.category+' · '+x.date;el.querySelector('button').onclick=()=>{let choice=prompt('Type E to edit, D to delete, or cancel.');if(choice?.toLowerCase()==='d'){if(confirm('Delete this transaction?')){items=items.filter(a=>a.id!==x.id);save();render()}}else if(choice?.toLowerCase()==='e')openTx(x.type,x)};$('transactions').appendChild(el)})}
+function fillSelect(sel,arr,selected){$(sel).innerHTML=arr.map(v=>`<option value="${v}">${v}</option>`).join('');if(selected)$(sel).value=selected}
+fillSelect('currency',currencies);fillSelect('displayCurrency',currencies,prefs.currency);fillSelect('category',categories);
+function openTx(type,x=null){$('txForm').reset();$('editId').value=x?.id||'';$('txType').value=type;$('txTitle').textContent=x?'Edit transaction':(type==='income'?'Add income':'Add expense');$('description').value=x?.description||'';$('amount').value=x?.amount||'';$('currency').value=x?.currency||prefs.currency;$('category').value=x?.category||'General';$('date').value=x?.date||new Date().toISOString().slice(0,10);$('saveTx').textContent=x?'Save changes':'Save transaction';show('txSheet')}
+function show(id){$(id).classList.add('show')}function hide(id){$(id).classList.remove('show')}
+$('addIncome').onclick=()=>openTx('income');$('addExpense').onclick=()=>openTx('expense');$('settingsBtn').onclick=()=>show('settingsSheet');
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>hide(b.dataset.close));document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)hide(s.id)}));
+$('txForm').onsubmit=e=>{e.preventDefault();let id=$('editId').value;let x={id:id||crypto.randomUUID(),type:$('txType').value,description:$('description').value.trim(),amount:Number($('amount').value),currency:$('currency').value,category:$('category').value,date:$('date').value,created:Date.now()};if(!x.description||!Number.isFinite(x.amount)||x.amount<=0)return;if(id)items=items.map(a=>a.id===id?{...a,...x}:a);else items.push(x);save();render();hide('txSheet')};
+$('displayCurrency').onchange=e=>{prefs.currency=e.target.value;save();render()};$('theme').onchange=e=>{prefs.theme=e.target.value;save();applyPrefs()};$('greeting').onchange=e=>{prefs.greeting=e.target.value;save();applyPrefs()};
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({items,prefs},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pocket-ledger-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!Array.isArray(data.items))throw Error();if(confirm('Replace current transactions with this backup?')){items=data.items;prefs={...prefs,...(data.prefs||{})};save();applyPrefs();render();hide('settingsSheet')}}catch{alert('That backup file is not valid.')}e.target.value=''};
+$('clearBtn').onclick=()=>{if(confirm('Delete every transaction from this device? This cannot be undone.')){items=[];save();render()}};
+async function getRates(){try{let r=await fetch('https://open.er-api.com/v6/latest/EUR');let d=await r.json();if(d.result==='success'&&d.rates){rates={...rates,...Object.fromEntries(currencies.map(c=>[c,d.rates[c]||rates[c]]))};render()}}catch{}}
+applyPrefs();render();getRates();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
-</body>
-</html>
+</body></html>
