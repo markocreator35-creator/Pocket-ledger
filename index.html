@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fb">
+<meta name="description" content="A simple personal finance tracker.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<title>Pocket Ledger</title>
+<style>
+:root{--bg:#f5f7fb;--surface:#fff;--ink:#172033;--muted:#7b8496;--line:#e8ecf2;--green:#167a58;--green-bg:#e8f6ef;--red:#c64c5b;--red-bg:#fff0f1;--blue:#4263a5;--shadow:0 8px 28px rgba(27,43,70,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}main{max-width:720px;margin:auto;padding:18px 16px calc(38px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 22px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:13px;background:#172c3a;color:#6de0b1;display:grid;place-items:center;font-size:20px}.sub{font-size:12px;color:var(--muted);font-weight:500}.account{display:flex;align-items:center;gap:8px}.status{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}.dot{width:7px;height:7px;border-radius:50%;background:#d59b36}.dot.ok{background:#1a9a6c}.avatar{width:34px;height:34px;border-radius:50%;background:#e9edf5;object-fit:cover}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}.hero{background:#172c3a;color:white;border:0;padding:21px}.hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.eyebrow{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);font-weight:700}.hero .eyebrow{color:#b8c9cb}.balance{font-size:clamp(32px,8vw,43px);font-weight:800;letter-spacing:-1.7px;margin:9px 0 4px}.hero-note{font-size:12px;color:#b8c9cb}.currency{width:auto;max-width:110px;background:#284452;border:1px solid #48616b;color:#fff;padding:8px 10px;border-radius:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.stat{background:#233d49;border-radius:13px;padding:11px}.stat span{font-size:11px;color:#b8c9cb}.stat strong{display:block;font-size:17px;margin-top:4px}.positive{color:#75e0b5!important}.negative{color:#ff9ca4!important}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:3px 0 13px}.section-head h2{font-size:17px;margin:0;letter-spacing:-.3px}.muted{color:var(--muted)}.small{font-size:12px}
+.primary{background:#176e52;color:white;padding:12px 16px;border-radius:12px;font-weight:700}.primary:disabled{opacity:.5}.soft{background:#edf3f1;color:#176e52;padding:9px 12px;border-radius:11px;font-weight:650}.ghost{background:transparent;color:var(--muted);padding:8px;border-radius:9px}.danger{background:var(--red-bg);color:var(--red);padding:7px 10px;border-radius:9px;font-size:12px;font-weight:650}
+.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;color:var(--muted);font-weight:650}.field input,.field select,.search{width:100%;background:#f8f9fc;border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--ink);outline:none}.field input:focus,.field select:focus,.search:focus{border-color:#74b99d}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.wide{grid-column:1/-1}.form-actions{display:flex;gap:8px;margin-top:14px}.form-actions button{flex:1}
+.list-tools{display:flex;gap:8px;margin-bottom:6px}.search{flex:1;min-width:0}.filter{background:#f8f9fc;border:1px solid var(--line);border-radius:11px;padding:0 9px;color:var(--ink);max-width:120px}
+.tx{display:flex;align-items:center;gap:11px;padding:13px 0;border-top:1px solid var(--line)}.tx:first-child{border-top:0}.tx-icon{width:40px;height:40px;border-radius:13px;background:#f0f3f8;display:grid;place-items:center;font-size:17px;flex:none}.tx-main{min-width:0;flex:1}.tx-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tx-meta{font-size:11px;color:var(--muted);margin-top:2px}.tx-right{text-align:right}.tx-amount{font-weight:750;white-space:nowrap}.tx-amount.in{color:var(--green)}.tx-amount.out{color:var(--red)}.tx-actions{display:flex;justify-content:flex-end;gap:5px;margin-top:4px}.tx-actions button{font-size:11px;padding:3px 6px}.empty{text-align:center;padding:27px 8px;color:var(--muted);font-size:13px}
+.login{max-width:430px;margin:12vh auto 0;padding:22px}.login h1{font-size:26px;letter-spacing:-.8px;margin:10px 0 5px}.login p{color:var(--muted);font-size:14px}.google{width:100%;background:#fff;border:1px solid var(--line);color:#253044;padding:13px;border-radius:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px}.gmark{font-weight:900;font-size:18px;color:#4285f4}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:14px}.hidden{display:none!important}.modal-title{margin:0 0 14px;font-size:18px}.footer{text-align:center;color:var(--muted);font-size:11px;padding:12px 8px}.sync-banner{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}.sync-banner b{color:var(--green)}
+@media(max-width:420px){main{padding-left:12px;padding-right:12px}.card{padding:15px}.formgrid{gap:9px}.balance{font-size:34px}.top{margin-bottom:16px}}
+</style>
+</head>
+<body>
+<main id="appView">
+ <header class="top">
+  <div class="brand"><div class="logo">↗</div><div>Pocket Ledger<div class="sub">Personal finance, simplified</div></div></div>
+  <div class="account"><span class="status"><span class="dot ok"></span><span>On this device</span></span></div>
+ </header>
+ <section class="card hero">
+  <div class="hero-top"><div class="eyebrow">Total balance</div><select class="currency" id="displayCurrency" aria-label="Display currency"></select></div>
+  <div class="balance" id="balance">—</div><div class="hero-note" id="rateNote">Currency rates loading…</div>
+  <div class="stats">
+   <div class="stat"><span>INCOME</span><strong class="positive" id="income">—</strong></div>
+   <div class="stat"><span>EXPENSES</span><strong class="negative" id="expenses">—</strong></div>
+  </div>
+ </section>
+ <section class="card">
+  <div class="section-head"><h2 id="formHeading">Add transaction</h2><span class="muted small" id="formMode">New entry</span></div>
+  <form id="txForm">
+   <div class="formgrid">
+    <div class="field"><label for="amount">Amount</label><input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required></div>
+    <div class="field"><label for="entryCurrency">Currency</label><select id="entryCurrency"></select></div>
+    <div class="field"><label for="type">Type</label><select id="type"><option value="expense">Expense</option><option value="income">Income</option></select></div>
+    <div class="field"><label for="category">Category</label><select id="category"><option>Food</option><option>Transport</option><option>Shopping</option><option>School</option><option>Entertainment</option><option>Gift</option><option>Salary</option><option>Other</option></select></div>
+    <div class="field wide"><label for="description">Description</label><input id="description" maxlength="90" placeholder="e.g. Lunch, birthday gift…"></div>
+    <div class="field wide"><label for="txDate">Date</label><input id="txDate" type="date" required></div>
+   </div>
+   <div class="form-actions"><button class="primary" id="saveBtn" type="submit">＋ Save transaction</button><button class="soft hidden" id="cancelBtn" type="button">Cancel</button></div>
+  </form>
+ </section>
+ <section class="card">
+  <div class="section-head"><h2>Recent transactions</h2><span class="muted small" id="countLabel">0 entries</span></div>
+  <div class="list-tools"><input class="search" id="search" placeholder="Search transactions"><select class="filter" id="filter"><option value="all">All</option><option value="income">Income</option><option value="expense">Expenses</option></select></div>
+  <div id="txList"><div class="empty">Your transactions will appear here.</div></div>
+ </section>
+ <section class="card">
+  <div class="section-head"><h2>Account & backup</h2></div>
+  <div class="sync-banner"><span class="dot ok"></span> Saved locally on this device.</div>
+  <div class="form-actions"><button class="soft" id="exportBtn" type="button">Export backup</button></div>
+  <div class="hint">Your transactions stay in this browser on this device. Export a backup regularly. Clearing browser data or changing browser/device can remove or hide your records.</div>
+ </section>
+ <div class="footer">Exchange rates are estimates and may be delayed. Pocket Ledger is a record-keeping tool, not a bank.</div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const STORE = "pocket-ledger-v3-display-currency";
+const DATA_KEY = "pocket-ledger-local-transactions-v1";
+let transactions = [], editing = null;
+let rates={EUR:1,BAM:1.95583,USD:1.08,GBP:.84}, currencies=Object.keys(rates), rateLabel="Fallback rates";
+const today=()=>new Date().toISOString().slice(0,10);
+$("txDate").value=today();
+
+function fillCurrency(el,value){
+  el.innerHTML="";
+  currencies.slice().sort().forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;el.append(o)});
+  el.value=currencies.includes(value)?value:"EUR";
+}
+function currentCurrency(){return $("displayCurrency").value||"EUR";}
+function convert(n,from,to){return rates[from]&&rates[to]?n/rates[from]*rates[to]:null;}
+function money(n,c){if(n===null||!Number.isFinite(n))return "—";try{return new Intl.NumberFormat(undefined,{style:"currency",currency:c,maximumFractionDigits:2}).format(n)}catch{return n.toFixed(2)+" "+c;}}
+function persist(){localStorage.setItem(DATA_KEY,JSON.stringify(transactions));}
+function render(){
+ const c=currentCurrency();let income=0,expense=0;
+ transactions.forEach(t=>{const n=convert(Number(t.amount),t.currency,c);if(n!==null){if(t.type==="income")income+=n;else expense+=n;}});
+ $("balance").textContent=money(income-expense,c);$("income").textContent=money(income,c);$("expenses").textContent=money(expense,c);
+ $("rateNote").textContent="Converted to "+c+" · "+rateLabel;
+ const q=$("search").value.toLowerCase(),f=$("filter").value;
+ const list=transactions.filter(t=>(f==="all"||t.type===f)&&[t.description,t.category,t.currency,t.date].join(" ").toLowerCase().includes(q)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ $("countLabel").textContent=list.length+" "+(list.length===1?"entry":"entries");
+ const root=$("txList");root.innerHTML="";
+ if(!list.length){root.innerHTML='<div class="empty">No transactions found.</div>';return;}
+ list.forEach(t=>{
+  const row=document.createElement("div");row.className="tx";
+  const ico=document.createElement("div");ico.className="tx-icon";ico.textContent=t.type==="income"?"↙":"↗";
+  const main=document.createElement("div");main.className="tx-main";
+  const title=document.createElement("div");title.className="tx-title";title.textContent=t.description||t.category;
+  const meta=document.createElement("div");meta.className="tx-meta";meta.textContent=t.category+" · "+t.date+" · "+money(Number(t.amount),t.currency);
+  main.append(title,meta);
+  const right=document.createElement("div");right.className="tx-right";
+  const amount=document.createElement("div");amount.className="tx-amount "+(t.type==="income"?"in":"out");const converted=convert(Number(t.amount),t.currency,c);amount.textContent=(t.type==="income"?"+":"−")+money(converted,c);
+  const actions=document.createElement("div");actions.className="tx-actions";
+  const edit=document.createElement("button");edit.className="ghost";edit.textContent="Edit";edit.onclick=()=>editTx(t.id);
+  const del=document.createElement("button");del.className="ghost";del.textContent="Delete";del.onclick=()=>deleteTx(t.id);
+  actions.append(edit,del);right.append(amount,actions);row.append(ico,main,right);root.append(row);
+ });
+}
+function resetForm(){editing=null;$("txForm").reset();$("txDate").value=today();$("entryCurrency").value=currentCurrency();$("formHeading").textContent="Add transaction";$("formMode").textContent="New entry";$("saveBtn").textContent="＋ Save transaction";$("cancelBtn").classList.add("hidden");}
+function editTx(id){const t=transactions.find(x=>x.id===id);if(!t)return;editing=id;$("amount").value=t.amount;$("entryCurrency").value=t.currency;$("type").value=t.type;$("category").value=t.category;$("description").value=t.description||"";$("txDate").value=t.date;$("formHeading").textContent="Edit transaction";$("formMode").textContent="Editing";$("saveBtn").textContent="Save changes";$("cancelBtn").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
+function saveTx(e){
+ e.preventDefault();const amount=Number($("amount").value);if(!(amount>0))return;
+ const item={id:editing||("tx-"+Date.now()+"-"+Math.random().toString(36).slice(2,8)),amount,currency:$("entryCurrency").value,type:$("type").value,category:$("category").value,description:$("description").value.trim(),date:$("txDate").value};
+ if(editing){const i=transactions.findIndex(t=>t.id===editing);if(i>=0)transactions[i]=item;}else transactions.push(item);
+ persist();resetForm();render();
+}
+function deleteTx(id){if(!confirm("Delete this transaction?"))return;transactions=transactions.filter(t=>t.id!==id);persist();render();}
+async function loadRates(){
+ try{const r=await fetch("https://open.er-api.com/v6/latest/EUR",{cache:"no-store"});if(!r.ok)throw Error();const d=await r.json();if(d.result!=="success")throw Error();rates=d.rates;rates.EUR=1;currencies=Object.keys(rates);rateLabel=d.time_last_update_utc?new Date(d.time_last_update_utc).toLocaleDateString():"Latest rates";}
+ catch{rateLabel="Offline fallback rates";}
+ const dc=localStorage.getItem(STORE)||"EUR";fillCurrency($("displayCurrency"),dc);fillCurrency($("entryCurrency"),dc);render();
+}
+$("txForm").addEventListener("submit",saveTx);
+$("cancelBtn").onclick=resetForm;
+$("displayCurrency").onchange=()=>{localStorage.setItem(STORE,currentCurrency());render();if(!editing)$("entryCurrency").value=currentCurrency()};
+$("search").oninput=render;$("filter").onchange=render;
+$("exportBtn").onclick=()=>{
+ const blob=new Blob([JSON.stringify({app:"Pocket Ledger",version:4,exportedAt:new Date().toISOString(),transactions},null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="pocket-ledger-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+try{const saved=JSON.parse(localStorage.getItem(DATA_KEY)||"[]");if(Array.isArray(saved))transactions=saved;}catch{transactions=[];}
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+loadRates();
+</script>
+</body>
+</html>
