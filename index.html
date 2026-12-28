@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>Pocket Ledger</title>
 <style>
 :root{--bg:#0b1220;--panel:#121d2e;--panel2:#19263a;--text:#edf3fb;--muted:#9aabc0;--line:#26364c;--green:#43d6a0;--red:#ff7c86;--blue:#7daeff}
@@ -58,6 +60,8 @@ h2{font-size:17px;margin:0 0 13px}.formgrid{display:grid;grid-template-columns:1
  <div class="foot">Exchange rates are fetched from a public rate service and may be delayed or unavailable. Conversions are estimates, not bank/payment quotes. Your entries stay on this device; publishing this app on GitHub does not publish your transaction data.</div>
 </main>
 <script>
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }
+
 const API='https://open.er-api.com/v6/latest/EUR';
 const STORE='pocket-ledger-v1';
 let rates={EUR:1,BAM:1.95583,USD:1.08,GBP:.84}, rateDate='Fallback rates', entries=[], editId=null, currencyCodes=Object.keys(rates);
@@ -65,7 +69,7 @@ const $=id=>document.getElementById(id);
 const today=()=>new Date().toISOString().slice(0,10);
 $('date').value=today();
 function load(){try{entries=JSON.parse(localStorage.getItem(STORE)||'[]');if(!Array.isArray(entries))entries=[];}catch{entries=[]}}
-function save(){localStorage.setItem(STORE,JSON.stringify(entries))}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(entries))}catch(err){alert('Could not save data in this browser. Check browser storage settings.')}}
 function convert(amount,from,to){if(!rates[from]||!rates[to])return null;return amount/rates[from]*rates[to]}
 function fmt(n,cur){if(n===null||!Number.isFinite(n))return '—';try{return new Intl.NumberFormat(undefined,{style:'currency',currency:cur,maximumFractionDigits:2}).format(n)}catch{return n.toFixed(2)+' '+cur}}
 function fillSelect(sel,selected){sel.innerHTML='';currencyCodes.slice().sort().forEach(c=>{let o=document.createElement('option');o.value=c;o.textContent=c;sel.append(o)});sel.value=currencyCodes.includes(selected)?selected:'EUR'}
